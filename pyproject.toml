@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "pan-vault"
+version = "0.1.0"
+description = "PAN tokenization with random tokens and format-preserving encryption"
+requires-python = ">=3.10"
+dependencies = [
+    "cryptography>=42.0",
+    "click>=8.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov",
+]
+
+[project.scripts]
+pan-vault = "pan_vault.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
