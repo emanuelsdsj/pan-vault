@@ -73,7 +73,7 @@ class RandomTokenVault:
         self._data: dict[str, str] = {}  # token -> PAN
         self._reverse: dict[str, str] = {}  # PAN -> token
 
-        if self._path.exists():
+        if self._path.exists() and self._path.stat().st_size > 0:
             self._load()
 
     # ------------------------------------------------------------------
